@@ -1,0 +1,5 @@
+HydraOS 0.2.0
+Experimental system layout
+Target: Samsung Galaxy A30s SM-A307GT
+Architecture: ARM64
+Android base: AOSP (not yet integrated)

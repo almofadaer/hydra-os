@@ -2,11 +2,13 @@
 set -e
 
 ROOT="build/rootfs"
-OUTPUT="build/hydraos-rootfs.tar.gz"
+OUTPUT="build/hydraos-system-0.2.tar.gz"
 
-mkdir -p "$ROOT/etc/hydraos"
+test -f "$ROOT/system/etc/hydraos/device.conf"
+test -f "$ROOT/system/bin/hydra-info"
 
 tar -czf "$OUTPUT" -C "$ROOT" .
 
-echo "HYDRAOS IMAGE CREATED"
+echo "HYDRAOS SYSTEM PACKAGE CREATED"
+sha256sum "$OUTPUT"
 du -h "$OUTPUT"

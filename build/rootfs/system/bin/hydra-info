@@ -1,0 +1,6 @@
+#!/bin/sh
+echo "HydraOS 0.2.0"
+echo "Target: Samsung Galaxy A30s"
+echo "Codename: a30s"
+echo "Platform: Exynos 7904"
+echo "Status: Experimental"
