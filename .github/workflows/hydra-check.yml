@@ -1,36 +1,51 @@
-
-name: HydraOS - Android Environment
+name: HydraOS - Build Laboratory
 
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   prepare:
+    name: Prepare HydraOS Lab
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: Checkout HydraOS
         uses: actions/checkout@v4
 
-      - name: Install Android build tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            git curl wget unzip zip \
-            python3 python-is-python3 \
-            openjdk-17-jdk \
-            build-essential \
-            bc bison flex \
-            libssl-dev
+      - name: Cache APT packages
+        uses: awalsh128/cache-apt-pkgs-action@v1
+        with:
+          packages: git curl wget unzip zip python3 python-is-python3 openjdk-17-jdk build-essential bc bison flex libssl-dev
+          version: hydraos-v1
 
-      - name: Verify environment
+      - name: Verify Java and build tools
         run: |
-          echo "=== HYDRAOS ANDROID LAB ==="
-          java -version
-          python3 --version
-          git --version
-          df -h /
+          set -e
+          echo "=== HYDRAOS BUILD LAB ==="
+          echo "CPU:"
+          nproc
+          echo "MEMORY:"
           free -h
-          echo "Android build environment prepared!"
+          echo "DISK:"
+          df -h /
+          echo "ARCHITECTURE:"
+          uname -m
+          echo "JAVA:"
+          java -version
+          echo "PYTHON:"
+          python3 --version
+          echo "GIT:"
+          git --version
+          echo "COMPILER:"
+          g++ --version
+          echo "=== LAB READY ==="
 
+      - name: Check HydraOS project
+        run: |
+          echo "Project files:"
+          find . -maxdepth 2 -type f | sort | head -100
+          echo "=== HYDRAOS CHECK COMPLETE ==="
