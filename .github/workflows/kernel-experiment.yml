@@ -37,11 +37,10 @@ jobs:
           export PATH="$TOOLCHAIN:$PATH"
           export ARCH=arm64
           export CROSS_COMPILE=aarch64-linux-android-
-          export HOSTCFLAGS='-O2 -fcommon'
           export PLATFORM_VERSION=11
           export ANDROID_MAJOR_VERSION=r
-          make ARCH=arm64 exynos7885-a30s_defconfig
-          make ARCH=arm64 -j2 Image dtbs
+          make HOSTCFLAGS=-fcommon ARCH=arm64 exynos7885-a30s_defconfig
+          make HOSTCFLAGS=-fcommon ARCH=arm64 -j2 Image dtbs
 
       - name: Upload experimental build
         if: success()
