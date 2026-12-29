@@ -1,0 +1,7 @@
+AOSP Repository: https://android.googlesource.com/platform/manifest
+Android Version: 11
+Tag: android-11.0.0_r1
+Revision: d86f7053e91ed50f7bb61193934e5fee9e90fc46
+Target: Samsung SM-A307GT
+Status: SOURCE REVISION IDENTIFIED
+Device Compatibility: NOT VERIFIED
