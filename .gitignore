@@ -1,0 +1,10 @@
+# Build artifacts
+build/*.tar.gz
+build/hydra-image/
+
+# External source checkout
+device-a30s-check/
+
+# Temporary files
+*.log
+*.tmp

@@ -1,0 +1,10 @@
+HydraOS Toolchain
+Architecture: ARM64
+Java: OpenJDK 21
+Java Compiler: javac 21
+Python: 3.13
+Git: Installed
+CMake: Installed
+Repo: Installed from official Google download
+Build host: GitHub Actions planned
+Target: Samsung Galaxy A30s SM-A307GT

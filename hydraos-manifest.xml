@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest version="1.0">
+    <project name="platform/manifest" path="android/aosp"/>
+    <project name="device/samsung/a30s" path="android/device"/>
+    <project name="kernel/samsung/a30s" path="android/kernel"/>
+</manifest>

@@ -1,0 +1,14 @@
+=== HYDRAOS BUILD CHECK ===
+Date: Tue Dec 29 02:01:50 -03 2026
+Architecture: aarch64
+Java:
+The program java is not installed. Install it by executing:
+ pkg install openjdk-21
+Git:
+git version 2.54.0
+Python:
+Python 3.13.13
+CMake:
+cmake version 4.3.4
+Available storage:
+/dev/fuse       51G   48G  3.2G  94% /storage/emulated

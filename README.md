@@ -1,4 +1,4 @@
-# HydraOS 🐉
+# HydraOS 
 
 An experimental operating system project
 developed for Android hardware.
