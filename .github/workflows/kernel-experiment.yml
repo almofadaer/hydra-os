@@ -1,0 +1,50 @@
+name: HydraOS Kernel Experimental Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  kernel:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout HydraOS
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git make bc bison flex \
+            libssl-dev libelf-dev python3 gcc g++ cpio
+
+      - name: Clone A30s kernel source
+        run: |
+          git clone --depth=1 \
+            https://github.com/oldzoomer-ru/a30s-kernel.git \
+            kernel-source
+
+      - name: Verify toolchain and configuration
+        run: |
+          cd kernel-source
+          test -f arch/arm64/configs/exynos7885-a30s_defconfig
+          find toolchain -type f -name 'aarch64-linux-android-gcc'
+          find toolchain -type f -name 'aarch64-linux-android-ld'
+
+      - name: Experimental kernel compilation
+        run: |
+          cd kernel-source
+          TOOLCHAIN="$PWD/toolchain/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin"
+          test -x "$TOOLCHAIN/aarch64-linux-android-gcc"
+          export PATH="$TOOLCHAIN:$PATH"
+          export ARCH=arm64
+          export CROSS_COMPILE=aarch64-linux-android-
+          make O=out ARCH=arm64 exynos7885-a30s_defconfig
+          make O=out ARCH=arm64 -j2 Image dtbs
+
+      - name: Upload experimental build
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hydraos-kernel-experiment
+          path: |
+            kernel-source/out/arch/arm64/boot/Image
+            kernel-source/out/arch/arm64/boot/dts/
