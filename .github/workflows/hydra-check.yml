@@ -1,5 +1,5 @@
 
-ame: HydraOS - Android Environment
+name: HydraOS - Android Environment
 
 on:
   workflow_dispatch:
