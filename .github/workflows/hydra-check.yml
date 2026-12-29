@@ -1,23 +1,36 @@
-name: HydraOS - Cloud Check
+
+ame: HydraOS - Android Environment
 
 on:
   workflow_dispatch:
 
 jobs:
-  check:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
-      - name: Inspect cloud machine
+      - name: Checkout HydraOS
+        uses: actions/checkout@v4
+
+      - name: Install Android build tools
         run: |
-          echo "=== HYDRAOS CLOUD ==="
-          echo "CPU:"
-          nproc
-          echo "MEMORY:"
-          free -h
-          echo "DISK:"
+          sudo apt-get update
+          sudo apt-get install -y \
+            git curl wget unzip zip \
+            python3 python-is-python3 \
+            openjdk-17-jdk \
+            build-essential \
+            bc bison flex \
+            libssl-dev
+
+      - name: Verify environment
+        run: |
+          echo "=== HYDRAOS ANDROID LAB ==="
+          java -version
+          python3 --version
+          git --version
           df -h /
-          echo "ARCHITECTURE:"
-          uname -m
-          echo "HydraOS cloud test completed!"
+          free -h
+          echo "Android build environment prepared!"
+
