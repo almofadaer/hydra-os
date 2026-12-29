@@ -1,0 +1,38 @@
+name: HydraOS Build Pipeline
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openjdk-17-jdk build-essential
+
+      - name: Run HydraOS build checks
+        run: bash scripts/hydra-build.sh
+
+      - name: Save build report
+        run: |
+          mkdir -p build
+          {
+            uname -a
+            free -h
+            df -h /
+            java -version 2>&1
+          } > build/report.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hydraos-build-report
+          path: build/report.txt
