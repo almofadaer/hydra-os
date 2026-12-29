@@ -1,0 +1,6 @@
+NAME="HydraOS"
+PRETTY_NAME="HydraOS Experimental"
+VERSION="0.1.0"
+ID=hydraos
+ID_LIKE=android
+BUILD_STAGE=experimental

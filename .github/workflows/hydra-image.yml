@@ -1,0 +1,23 @@
+name: HydraOS Experimental Image
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create experimental image
+        run: bash scripts/create-image.sh
+
+      - name: Upload HydraOS image
+        uses: actions/upload-artifact@v4
+        with:
+          name: HydraOS-Experimental-Image
+          path: build/hydraos-rootfs.tar.gz
