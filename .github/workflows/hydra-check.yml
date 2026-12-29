@@ -1,0 +1,23 @@
+name: HydraOS - Cloud Check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Inspect cloud machine
+        run: |
+          echo "=== HYDRAOS CLOUD ==="
+          echo "CPU:"
+          nproc
+          echo "MEMORY:"
+          free -h
+          echo "DISK:"
+          df -h /
+          echo "ARCHITECTURE:"
+          uname -m
+          echo "HydraOS cloud test completed!"
