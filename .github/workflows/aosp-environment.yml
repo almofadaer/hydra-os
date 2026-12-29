@@ -1,0 +1,32 @@
+name: HydraOS AOSP Environment
+
+on:
+  workflow_dispatch:
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check build host
+        run: |
+          echo "=== HYDRAOS AOSP ENVIRONMENT ==="
+          nproc
+          free -h
+          df -h /
+
+      - name: Install required tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git curl python3 openjdk-17-jdk
+
+      - name: Check Repo availability
+        run: |
+          curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo \
+            -o /tmp/repo
+          python3 /tmp/repo --version
+
+      - name: Report
+        run: |
+          echo "AOSP environment prepared."
+          echo "Source sync: NOT STARTED"
+          echo "Device: SM-A307GT"
